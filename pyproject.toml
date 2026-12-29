@@ -1,0 +1,6 @@
+[project]
+name = "ferme"
+version = "0.1.0"
+description = "Claude for Small Business adapté à une ferme d'avocats : démo sur données fictives"
+requires-python = ">=3.11"
+dependencies = ["openpyxl>=3.1", "mcp>=1.2,<2"]

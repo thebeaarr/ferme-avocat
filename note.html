@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude à la ferme</title>
+<meta name="claude:search" content="Note de proposition en français : comment adapter Claude for Small Business à une ferme d'avocats qui travaille sur Excel et papier. Montre un pointage Excel annoté, ce qu'on garde et remplace dans le plugin, le circuit des données, les résultats d'une démo sur données fictives et un plan sur six mois.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111a14);--ink:light-dark(#18211b,#eef0e2);--skin:#1f3a2a;--flesh:light-dark(#e6eba6,#2c3d2a);--pit:light-dark(#9c4320,#f0a27c);--line:light-dark(#c9cfbf,#3b4a3d);--soft:light-dark(#566053,#b3bda9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.band>*{max-width:1120px;margin-inline:auto}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.hero{background:var(--skin);color:#f4f6e4}.hero p{font-size:19px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sheet{background:#fff;color:#18211b;border-radius:6px;overflow:hidden;font-size:15px}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}.sheet th,.sheet td{border:1px solid #cdd3c4;padding:8px 4px;text-align:center}
+.sheet th{background:#e8ebdf;font-weight:400}.sheet th:first-child,.sheet td:first-child{width:36%;text-align:start;padding-inline:8px}
+.sheet .ko{background:#f6cdb9;font-weight:700}
+.q{margin:14px 0 0;padding:0;list-style:none;font-size:16px}.q li{padding:9px 0;border-top:1px solid #4d6a57}
+small,.src{font-size:14px;color:var(--soft)}.hero small{color:#c5d0b8;display:block;margin-top:10px}
+.flesh{background:var(--flesh)}
+table.t{width:100%;border-collapse:collapse;font-size:16px}.t th,.t td{text-align:start;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}.t th{font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:0;margin:24px auto;list-style:none}.steps li{border-top:4px solid var(--pit);padding-top:12px}.steps p{font-size:16px;margin:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-block:8px 28px}.nums b{display:block;font:700 clamp(38px,6vw,64px)/1 Gabarito,sans-serif;color:var(--pit)}
+blockquote{margin:0 auto 24px;padding:20px 24px;background:var(--flesh);border-radius:6px}blockquote p:last-child{margin:0}
+li{margin-bottom:.5em;max-width:72ch}.plan li,.steps li{margin:0}
+@media(max-width:820px){.two,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nums{gap:12px;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:700}.sheet{font-size:13px}}
+@page{size:A4;margin:0}
+@media print{:root{color-scheme:light!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:12.5px}.band{padding:26px 40px}h1{font-size:30px}h2{font-size:22px;break-after:avoid}h3{font-size:15px}
+.hero p{font-size:13.5px}.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px}.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sheet,.steps p,table.t{font-size:12px}.q{font-size:12px}.q li{padding:6px 0}.t th,.t td{padding:7px 10px 7px 0}small,.src{font-size:11px}
+.nums b{font-size:36px}tr,li,blockquote,.sheet,.nums,.steps{break-inside:avoid}.flesh{break-inside:avoid}}
+</style></head><body>
+<header class="band hero"><div class="two"><div>
+<h1>Claude for Small Business sait lire Excel. Il ne connaît pas encore la ferme.</h1>
+<p>J’ai lu le code du plugin d’Anthropic. L’absence de QuickBooks n’est pas le problème : presque toutes ses fonctions de gestion acceptent un classeur. Ce qui coince, c’est la logique : une paie en heures supplémentaires, un stock qui suit des ventes, aucun registre de certification.</p>
+<p>Ma proposition : garder ses règles de prudence, remplacer sa logique métier, et laisser une personne trancher chaque doute.</p><p><b>Démo et code :</b> <a href="https://github.com/thebeaarr/ferme-avocat">github.com/thebeaarr/ferme-avocat</a></p></div>
+<div><div class="sheet"><table><tr><th>Pointage</th><th>Lun</th><th>Mar</th><th>Mer</th><th>Jeu</th><th>Ven</th></tr>
+<tr><td>Ahmed Benali</td><td>1</td><td>x</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td dir="auto">فاطمة الزهراء الناصري</td><td>1</td><td>1</td><td>1</td><td class="ko">&nbsp;</td><td>1</td></tr>
+<tr><td>Khadija Amrani</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="ko">01/02</td></tr>
+<tr><td class="ko">Fatima Zahra</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+<ul class="q"><li><b>Case vide.</b> Absente, ou oubli du chef d’équipe ?</li><li><b>01/02.</b> Excel a changé « 1/2 » en 1er février. Demi-journée ?</li><li><b>Fatima Zahra.</b> Deux ouvrières portent ce prénom. Laquelle ?</li></ul>
+<small>Extrait simplifié de la démo. Noms et chiffres fictifs.</small></div></div></header>
+
+<section class="band"><h2>Ce que je garde, ce que je remplace</h2>
+<p>Le plugin compte 44 fonctions (« skills ») et déclare 35 connecteurs, surtout pour la vente, le marketing et des logiciels américains. Pour démarrer, la ferme a besoin de quatre fonctions.</p>
+<table class="t stack"><thead><tr><th>Besoin</th><th>Dans le plugin</th><th>À la ferme</th></tr></thead><tbody>
+<tr><td>Paie</td><td>Heures, heures supplémentaires, congés, Gusto</td><td><b>Remplacé.</b> Journées, demi-journées, caisses. S’arrête au brut : la suite revient au comptable.</td></tr>
+<tr><td>Stocks</td><td>Vitesse de vente sur 7 et 28 jours</td><td><b>Remplacé.</b> Besoin calculé sur le programme de traitement, avec la date limite de commande.</td></tr>
+<tr><td>Factures</td><td>Lit déjà photos et PDF, repère les doublons</td><td><b>Adapté.</b> ICE, TVA et une ligne prête à coller dans votre classeur.</td></tr>
+<tr><td>Certification</td><td>Rien</td><td><b>Ajouté.</b> Registres incomplets, doses incohérentes, lots récoltés trop tôt après un traitement.</td></tr>
+<tr><td>Règles de prudence</td><td>Un vide n’est pas un zéro ; rien ne part sans accord</td><td><b>Gardé.</b> C’est la partie la plus précieuse du plugin.</td></tr>
+<tr><td>Trésorerie, rapports</td><td>Fonctionnent depuis un fichier CSV</td><td><b>Plus tard,</b> quand les données de base seront fiables.</td></tr>
+<tr><td>Vente, publicité, impôts américains</td><td>Une grande partie du plugin</td><td><b>Écarté.</b></td></tr></tbody></table></section>
+
+<section class="band flesh"><h2>Claude pose les questions. Il ne fait pas les comptes.</h2>
+<ol class="steps"><li><h3>Vos fichiers restent</h3><p>Excel et papier au début, puis le formulaire des équipes. Personne ne change d’habitude le premier jour.</p></li>
+<li><h3>Un programme calcule</h3><p>Il range tout dans une base SQL, compte et repère les anomalies. Même fichier, même résultat, à chaque fois.</p></li>
+<li><h3>Claude explique</h3><p>Il répond en français ou en arabe, cite la cellule exacte et pose une question à la fois.</p></li>
+<li><h3>Vous tranchez</h3><p>Votre réponse est enregistrée avec la date et le nom de qui l’a donnée. Ensuite seulement, la fiche sort en Excel.</p></li></ol>
+<p><b>Les noms des ouvriers restent chez vous.</b> Les outils de la démo ne donnent à Claude que des codes, comme O-03, et les noms sont remis dans la fiche finale sur votre ordinateur. Avant d’utiliser de vraies données, il faudra vérifier les démarches auprès de la CNDP (loi 09-08), car un service en ligne étranger peut compter comme un transfert de données.</p></section>
+
+<section class="band"><h2>La démo tourne, sur des données inventées</h2>
+<div class="nums"><div><b>7</b>classeurs mal tenus exprès</div><div><b>16/16</b>erreurs semées retrouvées</div><div><b>0</b>fausse alerte</div></div>
+<h3>Exemples de ce que l’outil a trouvé</h3>
+<table class="t stack" style="margin-bottom:24px"><thead><tr><th>Sujet</th><th>Constat</th><th>Pourquoi c’est important</th></tr></thead><tbody>
+<tr><td>Récolte</td><td>Lot L-104 récolté 3 jours après un traitement, pour un délai noté de 7 jours</td><td>Lot à bloquer avant expédition</td></tr>
+<tr><td>Factures</td><td>F-1182 et F1182 : même fournisseur, 9 600 DH</td><td>Facture qui risque d’être payée deux fois</td></tr>
+<tr><td>Eau</td><td>Parcelle P5 : 1 500 m³ en un jour, contre 150 d’habitude</td><td>Fuite, vanne ouverte ou erreur de saisie</td></tr>
+<tr><td>Stock</td><td>Produit B : 12 L comptés, 15 L prévus au programme</td><td>Il fallait commander la veille du comptage</td></tr></tbody></table>
+<p>J’ai ensuite demandé à Claude de préparer la paie, en lui confirmant une seule demi-journée. Extrait de sa réponse :</p>
+<blockquote><p>La paie est PROVISOIRE : il reste 5 points à trancher. […] O-05 passe de 1 160 à 1 210 MAD. […]</p><p>À qui est la ligne pointage.xlsx!S50!A8, O-02 ou O-03 ? O-02 a déjà une ligne cette semaine-là, ce qui fait penser à O-03, mais c’est à vous ou au chef d’équipe de le confirmer.</p></blockquote>
+<p>Il a aussi signalé un tarif de 93 DH par jour, sous le SMAG de 97,44 DH, et refusé de le valider. Lors d’un essai où ses outils étaient en panne, il a dit qu’il ne pouvait pas préparer la paie au lieu d’inventer un total.</p>
+<p><b>Ce que cela ne prouve pas.</b> J’ai choisi les erreurs moi-même : vos vrais classeurs en contiendront d’autres. Les réponses en arabe et la lecture de factures en photo ne sont pas encore testées, et le formulaire de terrain n’est pas dans cette démo.</p></section>
+
+<section class="band flesh"><h2>Six mois, avec un outil utile dès le premier</h2>
+<table class="t stack plan"><thead><tr><th>Période</th><th>Livré</th><th>C’est réussi si</th></tr></thead><tbody>
+<tr><td>Mois 1</td><td>Contrôle du pointage sur vos vrais classeurs, et première version du formulaire</td><td>Une paie passée, refaite avec l’outil, retombe sur le bon montant ou explique l’écart</td></tr>
+<tr><td>Mois 2</td><td>Formulaire arabe et français, sans réseau, testé par une équipe</td><td>Une semaine complète saisie sans perdre un relevé</td></tr>
+<tr><td>Mois 3</td><td>Base commune, tableau de bord et alertes sur l’eau et la récolte</td><td>Un relevé manquant est signalé le jour même</td></tr>
+<tr><td>Mois 4</td><td>Factures et stocks</td><td>Un mois de factures contrôlé, photos comprises</td></tr>
+<tr><td>Mois 5</td><td>Registres de certification</td><td>Un audit à blanc avec la personne qui s’en occupe</td></tr>
+<tr><td>Mois 6</td><td>Corrections, guide court, passation</td><td>La ferme fait tourner une quinzaine sans moi</td></tr></tbody></table></section>
+
+<section class="band"><h2>Ce que je dois savoir pour aller plus loin</h2>
+<ul><li>Pouvez-vous me montrer un vrai pointage, avec les noms masqués ? C’est ce qui changera le plus la suite.</li>
+<li>Qui est payé à la journée, qui à la caisse, et que se passe-t-il quand quelqu’un fait les deux ?</li>
+<li>Quelle certification visez-vous, et quand est le prochain audit ?</li>
+<li>Qui tranche quand un pointage est douteux : le gérant ou le chef d’équipe ?</li>
+<li>Que demande votre comptable, et sous quelle forme ?</li></ul>
+<h2>Voir la démo</h2><p>Le code, les tests et une session complète avec Claude sont sur <a href="https://github.com/thebeaarr/ferme-avocat">github.com/thebeaarr/ferme-avocat</a>. Pour lire sans rien installer, ouvrez <b>exemple-session.md</b>. Pour l’essayer, trois commandes suffisent ; elles sont dans le README.</p>
+<p class="src">Sources : <a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business">code du plugin Small Business, version 1.35.4</a> ; <a href="https://ecoactu.ma/2026-le-smag-grimpe-a-9744-dh-jour-a-compter-de-janvier/">SMAG à 97,44 DH</a>, à confirmer avec le comptable ; <a href="https://upsilon-consulting.com/transfert-international-donnees-personnelles-maroc/">transfert de données et loi 09-08</a>. Consultées le 29 décembre 2026.</p></section>
+</body></html>

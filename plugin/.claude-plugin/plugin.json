@@ -1,0 +1,5 @@
+{
+  "name": "ferme-avocat",
+  "version": "0.1.0",
+  "description": "Claude for Small Business adapté à une ferme d'avocats : paie à la journée, factures, intrants, registres de certification. Part de classeurs Excel et de papier."
+}

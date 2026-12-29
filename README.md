@@ -42,10 +42,18 @@ claude --plugin-dir plugin                # puis : « prépare la paie de la qui
 | `parametres.json` | SMAG, seuils : à changer sans toucher au code |
 | `exemple-session.md` | Une vraie session, non retouchée |
 
+## Ce que les tests protègent
+
+- Un ouvrier n'est jamais payé plus d'une journée par jour, même si on répond le mauvais nom.
+- Insérer une ligne dans Excel ne déplace pas une réponse déjà donnée sur quelqu'un d'autre.
+- Une cellule vide ou illisible pose une question ; elle ne devient ni un zéro, ni une panne.
+- « 05/01 » tombe dans la bonne année (`debut_saison`, à changer à chaque saison).
+- Les réponses des outils de paie, de stock et d'anomalies ne contiennent aucun nom d'ouvrier.
+
 ## Limites
 
 - J'ai semé les erreurs moi-même : 16 sur 16 prouve que les contrôles marchent, pas qu'ils
-  suffiront sur les vrais classeurs. Les colonnes devront être adaptées.
+  suffiront sur les vrais classeurs. L'ordre des colonnes est libre, mais leurs titres doivent être reconnus.
 - La paie s'arrête au brut. CNSS, AMO et impôt restent au comptable.
 - La lecture de factures en photo et les réponses en arabe sont prévues, mais pas encore testées.
 - Le serveur ne donne à Claude que des codes. Mais Claude Code peut techniquement ouvrir un
